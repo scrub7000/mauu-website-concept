@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mauu! — The Upside-Down Steakhouse · Langka Lane, Phnom Penh (Concept Demo)</title>
+<meta name="description" content="Concept website for Mauu!, the upside-down steakhouse on Langka Lane, Phnom Penh. Portfolio demo — not an official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oxblood:#2a0709; --wine:#4a0f14; --red:#7d1a21; --ember:#b3342b;
+  --wood:#8a5a37; --leather:#9a5535; --bone:#efe3cc; --tuft:#5b141a; --brass:#c9a063; --cream:#f4e9d6; --paper:#fbf5ea; --ink:#1b0a0b;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);background:var(--oxblood);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.flip{display:inline-block;transform:rotate(180deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .3s;font-family:var(--sans)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.btn-primary{background:var(--cream);color:var(--oxblood)}
+.btn-primary:hover{background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.btn-ghost{border-color:rgba(244,233,214,.45);color:var(--cream);background:transparent}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(244,233,214,.08)}
+.btn-dark{background:var(--oxblood);color:var(--cream)}
+.btn .arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:rotate(180deg)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(42,7,9,.86);backdrop-filter:blur(12px);border-color:rgba(201,160,99,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-weight:900;font-size:1.7rem;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--ember);display:inline-block;transform:rotate(180deg) translateY(-2px)}
+.links{display:flex;gap:2rem;align-items:center}
+.links a{text-decoration:none;font-size:.9rem;opacity:.85;position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.links .btn{padding:.55rem 1.1rem;font-size:.85rem;opacity:1}
+.burger{display:none;background:none;border:0;color:var(--cream);width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:currentColor;margin:6px auto;transition:.3s}
+@media(max-width:820px){
+  .burger{display:block}
+  .links{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--oxblood);padding:1rem 0 2rem;transform:translateY(-120%);transition:transform .5s var(--ease);border-bottom:1px solid rgba(201,160,99,.2)}
+  .links.open{transform:none}
+  .links a{padding:.9rem 0;font-size:1.1rem}
+}
+
+/* hero */
+.hero{position:relative;min-height:clamp(560px,100svh,860px);display:grid;align-items:end;padding:120px 0 80px;overflow:hidden;
+  background:
+   radial-gradient(60% 50% at 78% 28%,rgba(201,160,99,.28),transparent 70%),
+   radial-gradient(80% 70% at 15% 90%,rgba(179,52,43,.35),transparent 70%),
+   linear-gradient(170deg,#4a0f14 0%,#2a0709 70%)}
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;mix-blend-mode:luminosity}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--oxblood) 2%,transparent 45%);pointer-events:none}
+.pendant{position:absolute;top:0;width:2px;background:linear-gradient(var(--brass),transparent);opacity:.5}
+.pendant i{position:absolute;bottom:-10px;left:50%;translate:-50% 0;width:38px;height:26px;border-radius:40px 40px 4px 4px;background:var(--brass);box-shadow:0 14px 80px 26px rgba(255,190,110,.35)}
+.hero .wrap{position:relative;z-index:2;display:grid;gap:2.2rem}
+.hero h1{font-size:clamp(5rem,22vw,15rem);font-weight:900;letter-spacing:-.05em;line-height:.8}
+.hero h1 .bang{color:var(--ember);display:inline-block;transform:rotate(180deg);transform-origin:50% 55%;animation:swing 6s ease-in-out infinite}
+@keyframes swing{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.mirror{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,7vw,4.5rem);letter-spacing:-.03em;transform:rotate(180deg) scaleX(-1);opacity:.14;line-height:1;margin-top:-1.2rem;user-select:none;pointer-events:none}
+.hero p.lede{max-width:34rem;font-size:clamp(1.05rem,2.2vw,1.3rem);color:rgba(244,233,214,.9)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero .meta{font-size:.85rem;color:var(--brass);letter-spacing:.06em}
+.scrollcue{position:absolute;right:4%;bottom:34px;z-index:2;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+@media(max-width:600px){.scrollcue{display:none}}
+
+/* butcher's stamp */
+.stamp{position:absolute;right:6%;top:24%;z-index:2;width:clamp(110px,16vw,170px);color:var(--cream);opacity:.9;transform:rotate(180deg) rotate(-12deg);animation:stampIn 1.4s var(--ease) both .4s}
+.stamp text{font:700 10.5px var(--sans);letter-spacing:.22em;fill:currentColor;text-transform:uppercase}
+@keyframes stampIn{from{opacity:0;scale:1.4}to{opacity:.9;scale:1}}
+@media(max-width:700px){.stamp{top:16%;right:4%;width:96px}}
+/* hung frames divider */
+.frames{display:flex;justify-content:center;gap:clamp(.6rem,3vw,2rem);padding:2.4rem 0;border-block:3px solid var(--wood);overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.5) 0 3px,transparent 4px) 0 0/36px 36px,
+  linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25% 75%,rgba(255,255,255,.06) 75%) 0 0/36px 36px,
+  linear-gradient(-45deg,rgba(0,0,0,.18) 25%,transparent 25% 75%,rgba(0,0,0,.18) 75%) 0 0/36px 36px,var(--tuft)}
+.frames span{width:clamp(38px,8vw,70px);aspect-ratio:3/4;border:4px solid var(--wood);box-shadow:0 8px 18px -6px rgba(0,0,0,.6);background:linear-gradient(160deg,var(--red),var(--oxblood));position:relative;flex:none}
+.frames span:nth-child(odd){transform:rotate(180deg)}
+.frames span::after{content:"";position:absolute;inset:18% 22%;border-radius:50% 50% 40% 40%;background:rgba(244,233,214,.18)}
+
+section{padding:clamp(4.5rem,10vw,8rem) 0;position:relative}
+.sec-head{display:grid;gap:.9rem;margin-bottom:3rem;max-width:40rem}
+.sec-head h2{font-size:clamp(2.2rem,6vw,4rem)}
+.sec-head p{color:rgba(244,233,214,.78)}
+
+/* about */
+.about{background:linear-gradient(var(--paper),var(--bone));color:var(--ink)}
+.about blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--leather);border-left:3px solid var(--leather);padding-left:1rem;margin:1.2rem 0;max-width:30rem}
+.about .eyebrow{color:var(--red)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.about h2{font-size:clamp(2.4rem,6vw,4.4rem);margin:.8rem 0 1.4rem;color:var(--wine)}
+.about p{margin-bottom:1rem;color:#3b2224;max-width:34rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.facts li{list-style:none;font-size:.8rem;font-weight:700;padding:.45rem .9rem;border-radius:99px;background:var(--wine);color:var(--cream)}
+.flipcard{perspective:1200px;justify-self:center;width:min(100%,380px)}
+.frame{position:relative;aspect-ratio:4/5;border:12px solid var(--wood);border-radius:6px;background:linear-gradient(160deg,var(--red),var(--oxblood));box-shadow:0 30px 60px -25px rgba(42,7,9,.7),inset 0 0 0 3px var(--brass);transition:transform 1.1s var(--ease);transform-origin:50% 0;display:grid;place-items:center;overflow:hidden}
+.frame.up{transform:rotate(180deg)}
+.frame .cow{width:62%;color:var(--cream)}
+.frame small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--brass)}
+.flipbtn{margin:2.2rem auto 0;display:flex}
+.flipnote{text-align:center;font-size:.8rem;color:#6b4a4c;margin-top:.8rem}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+/* menu — styled like a printed bistro menu card */
+.menu{background:radial-gradient(70% 50% at 100% 0,rgba(125,26,33,.5),transparent),var(--oxblood)}
+.menu .sec-head p{color:rgba(244,233,214,.8)}
+.menu-paper{background:linear-gradient(var(--bone),#f6ecd9);color:var(--ink);border:10px solid var(--wood);border-radius:8px;box-shadow:inset 0 0 0 2px var(--brass),0 40px 80px -30px rgba(0,0,0,.7);padding:clamp(1.2rem,4vw,3rem)}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:.78rem;color:#5a3a3c;margin-bottom:1.2rem;align-items:center}
+.legend i{font-style:normal;font-weight:700;color:var(--red)}
+.switch{margin-left:auto;display:flex;gap:.5rem;align-items:center;cursor:pointer;font-weight:700;color:var(--wine)}
+.switch input{accent-color:var(--red);width:18px;height:18px}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.6rem 0;margin-bottom:1.6rem;scrollbar-width:none;position:sticky;top:68px;z-index:5;background:linear-gradient(var(--bone) 80%,transparent);border-bottom:1px dashed rgba(138,90,55,.4)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:.65rem 1.2rem;border-radius:99px;border:1.5px solid var(--wood);background:transparent;color:var(--wine);font:700 .88rem var(--sans);cursor:pointer;transition:.3s}
+.tab:hover{background:rgba(138,90,55,.12)}
+.tab[aria-selected=true]{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.panel{display:none}
+.panel.show{display:block;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.3rem;margin-bottom:1.6rem}
+.dish{display:grid;grid-template-rows:auto 1fr;background:linear-gradient(165deg,var(--red),var(--wine));color:var(--cream);border:1px solid rgba(201,160,99,.3);border-radius:var(--r);overflow:hidden;transition:transform .5s var(--ease),box-shadow .4s}
+.dish:hover{transform:translateY(-6px);box-shadow:0 24px 40px -22px rgba(42,7,9,.9)}
+.dish .ph{aspect-ratio:16/10}
+.dish .txt{padding:1.2rem 1.3rem 1.4rem;display:grid;gap:.5rem;align-content:start}
+.dish h3{font-size:1.45rem}
+.dish p{font-size:.9rem;color:rgba(244,233,214,.82)}
+.tag{display:inline-block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.sizes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+.sizes span{font-size:.8rem;padding:.3rem .7rem;border:1px solid rgba(201,160,99,.5);border-radius:99px}
+.sizes b{color:var(--brass)}
+.menu-list{list-style:none;display:grid;gap:1.1rem}
+.menu-list li{display:flex;align-items:baseline;gap:.7rem}
+.menu-list .nm{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--wine)}
+.menu-list small{display:block;font-size:.84rem;color:#5a3a3c;font-weight:400;font-family:var(--sans);margin-top:.1rem}
+.menu-list .lead{flex:1;border-bottom:2px dotted rgba(138,90,55,.5);transform:translateY(-4px);min-width:20px}
+.menu-list .pr,.pr{font-weight:700;color:var(--red);white-space:nowrap;font-size:.95rem}
+.pr.na{color:#8a6a52;font-weight:500;font-style:italic;font-size:.82rem}
+.hide-prices .pr:not(.na){display:none}
+.badge-c,.badge-r{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border-radius:99px;vertical-align:middle;margin-left:.4rem;white-space:nowrap}
+.badge-c{background:var(--wine);color:var(--cream)}
+.badge-r{background:transparent;color:var(--leather);border:1px solid var(--leather)}
+.dish .badge-c{background:var(--brass);color:var(--oxblood)}
+.dish .badge-r{color:var(--brass);border-color:var(--brass)}
+.group-title{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--leather);font-weight:700;margin:1.6rem 0 1rem;display:flex;align-items:center;gap:.8rem}
+.group-title::after{content:"";flex:1;height:1px;background:rgba(138,90,55,.4)}
+.menu-note{margin-top:1.6rem;font-size:.82rem;color:#5a3a3c}
+details.owner{margin-top:1.4rem;border:1px dashed var(--leather);border-radius:12px;padding:.9rem 1.1rem;font-size:.85rem;color:#4a2b2d;background:rgba(154,85,53,.06)}
+details.owner summary{cursor:pointer;font-weight:700;color:var(--wine)}
+details.owner ul{margin:.8rem 0 0 1.1rem}
+.ph .cow-spot{position:absolute;inset:0;pointer-events:none}
+
+/* photo placeholders (swap with authorized photography) */
+.ph{position:relative;overflow:hidden;background:
+  radial-gradient(60% 70% at 30% 30%,rgba(255,190,110,.28),transparent 70%),
+  linear-gradient(150deg,var(--red),var(--oxblood));display:grid;place-items:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph svg{width:46%;max-height:70%;color:rgba(244,233,214,.9);opacity:.9}
+.ph::after{content:"photo slot · " attr(data-slot);position:absolute;left:10px;bottom:8px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,233,214,.55)}
+.ph.has::after{display:none}
+
+/* gallery */
+.gallery{background:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,16vw,190px);gap:.9rem}
+.grid .ph{border-radius:var(--r);transition:transform .6s var(--ease)}
+.grid .ph:hover{transform:scale(1.02)}
+.grid .g1{grid-column:span 3;grid-row:span 2}
+.grid .g2{grid-column:span 3}.grid .g3{grid-column:span 3}
+.grid .g4{grid-column:span 2;grid-row:span 2}.grid .g5{grid-column:span 2}.grid .g6{grid-column:span 2}
+.grid .g7{grid-column:span 4}
+.grid .cap{position:absolute;top:12px;left:14px;font-family:var(--serif);font-style:italic;font-size:1.05rem;z-index:2}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.grid>*{grid-column:span 1!important;grid-row:span 1!important}.grid .g1,.grid .g7{grid-column:span 2!important}}
+
+/* locations */
+.loc{background:var(--paper);color:var(--ink)}
+.loc .eyebrow{color:var(--red)}
+.loc h2{color:var(--wine)}
+.loc .sec-head p{color:#4a2b2d}
+.branch{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden;background:var(--wine);color:var(--cream);box-shadow:0 30px 60px -30px rgba(42,7,9,.6)}
+.branch .ph{min-height:280px;border-radius:0}
+.branch .info{padding:clamp(1.6rem,4vw,3rem);display:grid;gap:1rem;align-content:center}
+.branch h3{font-size:2rem}
+.branch .badge{justify-self:start;background:var(--brass);color:var(--oxblood);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .8rem;border-radius:99px}
+.branch .row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.4rem}
+@media(max-width:820px){.branch{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:radial-gradient(60% 60% at 50% 0,rgba(179,52,43,.35),transparent),var(--oxblood)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.card{border:1px solid rgba(201,160,99,.28);border-radius:var(--r);padding:1.7rem;background:rgba(74,15,20,.5)}
+.card h3{font-size:1.25rem;margin-bottom:.8rem;color:var(--brass)}
+.card li{list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px dashed rgba(244,233,214,.14);font-size:.92rem}
+.card a{text-decoration:none;border-bottom:1px solid var(--brass)}
+.card p{font-size:.92rem;margin-bottom:.9rem;color:rgba(244,233,214,.85)}
+.socials{display:flex;gap:.6rem;flex-wrap:wrap}
+.reserve{margin-top:2.4rem;text-align:center;display:grid;gap:1.2rem;justify-items:center}
+.reserve h2{font-size:clamp(2rem,6vw,3.6rem)}
+.reserve p{max-width:34rem;color:rgba(244,233,214,.8)}
+
+footer{background:radial-gradient(ellipse 60px 40px at 12% 30%,rgba(255,255,255,.035) 98%,transparent) , radial-gradient(ellipse 80px 50px at 70% 70%,rgba(255,255,255,.03) 98%,transparent),#1b0405;padding:2.4rem 0;font-size:.8rem;color:rgba(244,233,214,.6);text-align:center}
+footer strong{color:var(--brass)}
+
+.reveal{opacity:1;transform:none} /* content is always visible; no script needed */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cow" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40C10 36 6 22 14 16c10-2 16 8 18 16"/><path d="M96 40c14-4 18-18 10-24-10-2-16 8-18 16"/><path d="M32 30c8-6 48-6 56 0 8 14 6 40-2 54-6 12-46 12-52 0-8-14-10-40-2-54Z"/><ellipse cx="60" cy="82" rx="22" ry="14"/></g><g fill="currentColor"><circle cx="50" cy="50" r="3.5"/><circle cx="70" cy="50" r="3.5"/></g></symbol>
+<symbol id="i-frames" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="12" width="28" height="38"/><rect x="46" y="22" width="28" height="38" transform="rotate(180 60 41)"/><rect x="82" y="12" width="28" height="38"/><path d="M14 74h92" opacity=".5"/></g></symbol>
+<symbol id="i-plate" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><ellipse cx="60" cy="42" rx="44" ry="28"/><ellipse cx="60" cy="42" rx="26" ry="15" opacity=".6"/><path d="M44 40c8-8 24-8 32 0" opacity=".6"/></g></symbol>
+<symbol id="i-pie" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 60 60 14l46 46Z"/><path d="M34 44c6-8 10 0 16-8s10 2 16-6 10 4 18 0" opacity=".6"/></g></symbol>
+<symbol id="i-lantern" viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 10h80M30 10v10M60 10v18M90 10v10"/><circle cx="30" cy="28" r="8"/><circle cx="60" cy="40" r="10"/><circle cx="90" cy="28" r="8"/><path d="M10 74h100" opacity=".5"/></g></symbol>
+</defs></svg>
+<header id="top-nav">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Mauu! home">Mauu<b>!</b></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#about">The Concept</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#locations">Find Us</a>
+      <a href="#contact" class="btn btn-primary">Reserve</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" style="padding:120px 0 80px">
+  <div class="hero-photo" id="heroPhoto" data-slot="hero"></div>
+  <div class="pendant" style="left:18%;height:90px"><i></i></div>
+  <div class="pendant" style="left:50%;height:150px"><i></i></div>
+  <div class="pendant" style="left:82%;height:70px"><i></i></div>
+  <div class="wrap">
+    <span class="eyebrow">The upside-down steakhouse · Langka Lane, Phnom Penh</span>
+    <div>
+      <h1>Mauu<span class="bang">!</span></h1>
+      <div class="mirror" aria-hidden="true">Mauu!</div>
+    </div>
+    <p class="lede">Flipping the script on Langka Lane with steaks, wines and a twist of fun. A short menu, done properly — under hung-upside-down frames and a herd of cows.</p>
+    <div class="cta">
+      <a href="#contact" class="btn btn-primary">Reserve a table <span class="arr">↑</span></a>
+      <a href="#menu" class="btn btn-ghost">See the menu</a>
+      <a href="#locations" class="btn btn-ghost">Get directions</a>
+    </div>
+    <p class="meta">Open daily · 10:00 – 22:00</p>
+  </div>
+  <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1.5"/><defs><path id="cp" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><text><textPath href="#cp" startOffset="0">The Upside Down Steakhouse · Langka Lane · Phnom Penh ·</textPath></text><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(52 52) scale(.8)"><path d="M24 40 C10 36 6 22 14 16 C24 14 30 24 32 32"/><path d="M96 40 C110 36 114 22 106 16 C96 14 90 24 88 32"/><path d="M32 30 C40 24 80 24 88 30 C96 44 94 70 86 84 C80 96 40 96 34 84 C26 70 24 44 32 30Z"/><ellipse cx="60" cy="82" rx="22" ry="14"/></g></svg>
+  <span class="scrollcue">Scroll</span>
+</section>
+
+<div class="frames" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">The Concept</span>
+      <h2>Everything is a little <span class="flip">right</span> side up.</h2>
+      <p>Mauu! is a compact steakhouse tucked into Langka Lane in Phnom Penh’s BKK1 — from the team behind neighbouring Le Langka, Bun, Boma and Clams. The idea is simple: a deliberately short menu of Australian beef steaks, cooked well, with a side of your choice.</p>
+      <blockquote>Tender steaks, secret sauces, and a twist of fun.</blockquote>
+      <p>The humour is in the details. Pictures hang upside down, cows appear everywhere, and the room is all dark red, warm wood and soft leather benches — playful, but with a serious grill behind it.</p>
+      <ul class="facts">
+        <li>Australian beef</li><li>Free side of your choice</li><li>Halal meat</li><li>Cocktails &amp; wine by the glass</li>
+      </ul>
+      <button class="btn btn-dark flipbtn" id="flipBtn" type="button">Flip the frame <span class="arr">↑</span></button>
+      <p class="flipnote">Go on — turn it upside down.</p>
+    </div>
+    <div class="flipcard reveal">
+      <div class="frame" id="frame">
+        <svg class="cow" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Cow illustration"><path d="M24 40 C10 36 6 22 14 16 C24 14 30 24 32 32"/><path d="M96 40 C110 36 114 22 106 16 C96 14 90 24 88 32"/><path d="M32 30 C40 24 80 24 88 30 C96 44 94 70 86 84 C80 96 40 96 34 84 C26 70 24 44 32 30Z"/><ellipse cx="60" cy="82" rx="22" ry="14"/><circle cx="50" cy="50" r="3.5" fill="currentColor"/><circle cx="70" cy="50" r="3.5" fill="currentColor"/><circle cx="53" cy="82" r="2.5" fill="currentColor"/><circle cx="67" cy="82" r="2.5" fill="currentColor"/><path d="M44 30 C46 40 54 40 56 34"/></svg>
+        <small>Mauu! · est. in Phnom Penh</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Menu · Langka Lane</span>
+      <h2>Short on purpose.</h2>
+      <p>A tight, confident list: Australian beef, crispy chicken, a cauliflower steak for the table’s vegetarian, and a few sweets. Listed for the Langka Lane restaurant only.</p>
+    </div>
+    <div class="menu-paper reveal">
+      <div class="legend">
+        <span><i>●</i> Confirmed item (several public sources)</span>
+        <span><i>○</i> Reported by diners (single source)</span>
+        <label class="switch"><input type="checkbox" id="priceToggle" checked> Show diner-reported prices*</label>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" data-p="m1">Steaks &amp; Mains</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="m2">Starters</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="m3">Sides &amp; Sauces</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="m4">Desserts</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="m5">Drinks</button>
+      </div>
+
+      <div class="panel show" id="m1" role="tabpanel">
+        <div class="cards">
+          <article class="dish">
+            <div class="ph" data-slot="steak-sliced"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 44C10 26 34 12 62 14s50 8 44 28-30 28-58 26S18 62 14 44Z"/><path d="M38 28l22 24M56 22l24 28M74 24l18 20" stroke-width="2.4" opacity=".6"/></svg></div>
+            <div class="txt"><span class="tag">Signature <span class="badge-c">● Confirmed</span></span><h3>Australian Beef Steak</h3>
+            <p>Australian beef, grilled to your chosen doneness and offered in several sizes. Comes with a side of your choice and the house pepper sauce.</p>
+            <div class="sizes"><span>Small <b class="pr">$8*</b></span><span>Medium <b class="pr">$12*</b></span><span>Large 250 g <b class="pr">$16*</b></span></div></div>
+          </article>
+          <article class="dish">
+            <div class="ph" data-slot="chicken"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 54C14 40 26 18 52 18c22 0 36 12 38 26 2 14-12 20-34 18-14-1-24-2-32-8Z"/></svg></div>
+            <div class="txt"><span class="tag">Guest favourite <span class="badge-c">● Confirmed</span></span><h3>Crispy Chicken Steak</h3>
+            <p>Crisp, golden crust and juicy meat — one of the two signature dishes. Served with a side and the house pepper sauce.</p>
+            <div class="sizes"><span>Price <b class="pr">$6*</b></span></div></div>
+          </article>
+          <article class="dish">
+            <div class="ph" data-slot="cauliflower"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 52c-14-4-12-22 2-24 2-12 22-16 30-6 12-4 26 6 20 18 10 6 2 18-8 16-6 6-18 6-24 0-8 4-16 0-20-4Z"/></svg></div>
+            <div class="txt"><span class="tag">Vegetarian <span class="badge-c">● Confirmed</span></span><h3>Cauliflower Steak</h3>
+            <p>A thick-cut cauliflower steak from the grill — the menu’s original vegetarian main.</p>
+            <div class="sizes"><span>Price <b class="pr na">to be confirmed</b></span></div></div>
+          </article>
+        </div>
+        <p class="menu-note">Small and medium weights are not confirmed; only the large size is reported as 250 g.</p>
+      </div>
+
+      <div class="panel" id="m2" role="tabpanel">
+        <ul class="menu-list">
+          <li><div><span class="nm">Baguette &amp; Truffle Butter</span><span class="badge-c">● Confirmed</span><small>Bread with a flavoured butter that diners single out — described as herb or truffle butter. One diner reports it arrives free to the table.</small></div><span class="lead"></span><span class="pr na">complimentary? · to be confirmed</span></li>
+        </ul>
+        <p class="menu-note">No other starters were found in public listings.</p>
+      </div>
+
+      <div class="panel" id="m3" role="tabpanel">
+        <h4 class="group-title">Sides — your choice with a main</h4>
+        <ul class="menu-list">
+          <li><div><span class="nm">Shoestring Fries</span><span class="badge-c">● Confirmed</span><small>Fresh-cut, thin and crisp.</small></div><span class="lead"></span><span class="pr na">side choice</span></li>
+          <li><div><span class="nm">Homemade Mashed Potato</span><span class="badge-c">● Confirmed</span><small>Made in house.</small></div><span class="lead"></span><span class="pr na">side choice</span></li>
+          <li><div><span class="nm">Lettuce Salad &amp; Vinaigrette</span><span class="badge-r">○ Reported</span><small>Fresh, crunchy salad that diners say accompanies the mains.</small></div><span class="lead"></span><span class="pr na">side choice</span></li>
+        </ul>
+        <h4 class="group-title">Sauces</h4>
+        <ul class="menu-list">
+          <li><div><span class="nm">Khmer Pepper Sauce</span><span class="badge-c">● Confirmed</span><small>The house pepper sauce that comes with the dish.</small></div><span class="lead"></span><span class="pr na">included</span></li>
+          <li><div><span class="nm">Extra Steak Sauces</span><span class="badge-c">● Confirmed</span><small>Other sauces are available at an extra charge. Names not found in public sources.</small></div><span class="lead"></span><span class="pr">$1.50*</span></li>
+        </ul>
+      </div>
+
+      <div class="panel" id="m4" role="tabpanel">
+        <div class="cards">
+          <article class="dish">
+            <div class="ph" data-slot="lemon-pie"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 60L60 14l46 46Z"/><path d="M34 44c6-8 10 0 16-8s10 2 16-6 10 4 18 0" opacity=".6"/></svg></div>
+            <div class="txt"><span class="tag">Dessert <span class="badge-c">● Confirmed</span></span><h3>Lemon Pie</h3><p>A bright, citrus-heavy lemon pie, described by diners as lemon meringue.</p><div class="sizes"><span>Price <b class="pr">$3.50*</b></span></div></div>
+          </article>
+          <article class="dish">
+            <div class="ph" data-slot="apple-pie"><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 60L60 14l46 46Z"/><path d="M38 52l10-10M54 52l10-10M70 52l10-10" opacity=".6"/></svg></div>
+            <div class="txt"><span class="tag">Dessert <span class="badge-c">● Confirmed</span></span><h3>Apple Pie / Tart</h3><p>A caramelised apple pie, listed by guests as either a pie or a tart.</p><div class="sizes"><span>Price <b class="pr">$3.50*</b></span></div></div>
+          </article>
+        </div>
+        <p class="menu-note">One diner counts three desserts on the menu; the third has not been identified.</p>
+      </div>
+
+      <div class="panel" id="m5" role="tabpanel">
+        <ul class="menu-list">
+          <li><div><span class="nm">Signature House Cocktails</span><span class="badge-c">● Confirmed</span><small>A short list of well-presented house cocktails. Names not found in public sources.</small></div><span class="lead"></span><span class="pr na">to be confirmed</span></li>
+          <li><div><span class="nm">Wine by the Glass</span><span class="badge-c">● Confirmed</span><small>A short list; one diner mentions a Madiran. Full list not found.</small></div><span class="lead"></span><span class="pr na">to be confirmed</span></li>
+          <li><div><span class="nm">Angkor Beer</span><span class="badge-r">○ Reported</span><small>Bottled.</small></div><span class="lead"></span><span class="pr">$2.50*</span></li>
+          <li><div><span class="nm">Lime Juice</span><span class="badge-r">○ Reported</span></div><span class="lead"></span><span class="pr">$2.00*</span></li>
+          <li><div><span class="nm">Water</span><span class="badge-r">○ Reported</span></div><span class="lead"></span><span class="pr">$1.25*</span></li>
+        </ul>
+        <p class="menu-note">Diners describe the drinks list as short.</p>
+      </div>
+
+      <p class="menu-note">* Prices come from diner reviews (2025), not an official menu. One reviewer states they include VAT but not a 6% service charge. They are concept placeholders until the restaurant confirms them.</p>
+      <details class="owner"><summary>Demo notes: what Mauu! would need to confirm</summary>
+        <ul>
+          <li>Every price and portion size, and any changes since 2025.</li>
+          <li>Whether bread and butter is free, and which butter it is.</li>
+          <li>Names of cocktails, wines and extra sauces; the third dessert; any specials or lunch menu.</li>
+          <li>Whether other Mauu! locations have the same menu.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Warm light, dark red, a few cows.</h2>
+      <p>Photography is the star of the finished site. Slots below are ready for owner-supplied or commissioned images.</p>
+    </div>
+    <div class="grid reveal">
+      <div class="ph g1" data-slot="steak-closeup"><span class="cap">Steak, up close</span><svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 44C10 26 34 12 62 14s50 8 44 28-30 28-58 26S18 62 14 44Z"/><path d="M38 28l22 24M56 22l24 28M74 24l18 20" stroke-width="2.4" opacity=".6"/></svg></div>
+      <div class="ph g2" data-slot="interior"><span class="cap">The room</span><svg><use href="#i-frames"/></svg></div>
+      <div class="ph g3" data-slot="upside-down-frames"><span class="cap">Hung upside down</span><svg style="transform:rotate(180deg)"><use href="#i-frames"/></svg></div>
+      <div class="ph g4" data-slot="plating"><span class="cap">On the plate</span><svg><use href="#i-plate"/></svg></div>
+      <div class="ph g5" data-slot="cows"><span class="cap">The cows</span><svg><use href="#i-cow"/></svg></div>
+      <div class="ph g6" data-slot="dessert"><span class="cap">Dessert</span><svg><use href="#i-pie"/></svg></div>
+      <div class="ph g7" data-slot="lane-evening"><span class="cap">Langka Lane, evening</span><svg><use href="#i-lantern"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="loc" id="locations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Find Us</span>
+      <h2>Down the lane.</h2>
+      <p>Mauu! sits inside Langka Lane, in the BKK1 neighbourhood, close to Boma and Bistrot Langka.</p>
+    </div>
+    <article class="branch reveal" id="branch-langka">
+      <div class="ph" data-slot="lane-entrance"><svg><use href="#i-lantern"/></svg></div>
+      <div class="info">
+        <span class="badge">Langka Lane</span>
+        <h3>Mauu! · Langka Lane</h3>
+        <p>Langka Lane (off Street 51), BKK1, Phnom Penh, Cambodia<br>Open daily 10:00 – 22:00</p>
+        <div class="row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=11.554613,104.9271">Get directions</a>
+          <a class="btn btn-ghost" href="tel:+85581929008">Call 081 929 008</a>
+        </div>
+      </div>
+    </article>
+    <!-- Additional Mauu! locations: not added because they could not be verified (see owner-confirmation list). Duplicate the <article class="branch"> above for each confirmed branch. -->
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cgrid reveal">
+      <div class="card"><h3>Opening hours</h3>
+        <ul><li><span>Monday – Sunday</span><span>10:00 – 22:00</span></li></ul>
+        <p style="margin-top:1rem">Langka Lane branch.</p></div>
+      <div class="card"><h3>Reach Mauu!</h3>
+        <p><a href="tel:+85581929008">+855 81 929 008</a><br><a href="mailto:mauu.phnompenh@gmail.com">mauu.phnompenh@gmail.com</a></p>
+        <div class="socials">
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/mauu.phnompenh">Instagram</a>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.facebook.com/61566203962044">Facebook</a>
+        </div></div>
+      <div class="card"><h3>Eat at home</h3>
+        <p>Mauu! is listed for delivery on Grab.</p>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://food.grab.com/kh/en/restaurant/mauu-langka-lane-delivery/10-C66UL6DJVRLJAN">Order on Grab</a></div>
+    </div>
+    <div class="reserve reveal">
+      <span class="eyebrow">Reservations</span>
+      <h2>Reserve a table, <span class="flip">right</span> side up.</h2>
+      <p>The room is small and reservations are recommended. Call or email the restaurant — this demo site has no booking system and cannot confirm a table.</p>
+      <div class="cta" style="display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn-primary" href="tel:+85581929008">Call to reserve</a>
+        <a class="btn btn-ghost" href="mailto:mauu.phnompenh@gmail.com?subject=Table%20reservation">Email us</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Concept demo.</strong> This is an unofficial website concept created for a design portfolio. It is not published, commissioned or approved by Mauu!. Business details come from public listings and must be verified.</p>
+  </div>
+</footer>
+
+<script>
+/* ---- PHOTO SLOTS: add only owner-authorized or licensed image URLs. Empty = illustrated placeholder. ---- */
+const PHOTOS = {
+  "hero":"", "steak-closeup":"", "interior":"", "upside-down-frames":"", "plating":"", "cows":"", "dessert":"", "lane-evening":"", "lane-entrance":"",
+  "steak-sliced":"", "chicken":"", "cauliflower":"", "bread":"", "lemon-pie":"", "apple-pie":"", "cocktails":"", "wine":""
+};
+document.querySelectorAll('[data-slot]').forEach(el=>{
+  const url = PHOTOS[el.dataset.slot];
+  if(!url) return;
+  if(el.id==='heroPhoto'){ el.style.backgroundImage=`url("${url}")`; return; }
+  const img=new Image(); img.src=url; img.alt=el.dataset.slot.replace(/-/g,' '); img.loading='lazy';
+  el.appendChild(img); el.classList.add('has');
+});
+
+// header + mobile nav
+const hdr=document.getElementById('top-nav'), links=document.getElementById('links'), burger=document.querySelector('.burger');
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>30); onScroll(); addEventListener('scroll',onScroll,{passive:true});
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a'))links.classList.remove('open'),burger.setAttribute('aria-expanded',false)});
+
+// menu tabs
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.id===t.dataset.p));
+}));
+
+document.getElementById('priceToggle').addEventListener('change',e=>document.querySelector('.menu-paper').classList.toggle('hide-prices',!e.target.checked));
+// flip the frame
+const frame=document.getElementById('frame'), fb=document.getElementById('flipBtn');
+fb.addEventListener('click',()=>frame.classList.toggle('up'));
+frame.addEventListener('click',()=>frame.classList.toggle('up'));
+
+// reveal on scroll
+const io=!('IntersectionObserver' in window)?{observe:e=>e.classList.add('in'),unobserve(){}}:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// safety net: never leave content hidden
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),2500);
+</script>
+</body>
+</html>
